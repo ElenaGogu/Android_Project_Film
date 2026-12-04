@@ -1,0 +1,69 @@
+[
+  {
+    "id": 1,
+    "title": "The Lorax",
+    "year": "2012",
+    "rating": "6.4",
+    "image": "img_lorax",
+    "yearCountry": "2012 • USA | France",
+    "subtitle": "«Unless someone like you cares a whole awful lot, nothing is going to get better.»",
+    "details": "01:26 • Animation | Family | Fantasy",
+    "description": "A young boy travels beyond his walled city in search of a real Truffula tree to win the heart of the girl he likes, uncovering the story of the Lorax and the forest that once stood there."
+  },
+  {
+    "id": 2,
+    "title": "Zootopia",
+    "year": "2016",
+    "rating": "8.0",
+    "image": "img_zootopia",
+    "yearCountry": "2016 • USA",
+    "subtitle": "«Anyone can be anything.»",
+    "details": "01:48 • Animation | Adventure | Comedy",
+    "description": "In a city of anthropomorphic animals where predators and prey live side by side, rookie rabbit cop Judy Hopps teams up with a sly con-artist fox named Nick Wilde to crack a mysterious case."
+  },
+  {
+    "id": 3,
+    "title": "Trolls",
+    "year": "2016",
+    "rating": "6.4",
+    "image": "img_trolls",
+    "yearCountry": "2016 • USA",
+    "subtitle": "«Happiness is inside of you.»",
+    "details": "01:32 • Animation | Adventure | Musical",
+    "description": "Poppy, the overly optimistic leader of the happy, singing Trolls, embarks on a daring rescue mission with the gruff and cautious Branch when the Bergens capture her friends."
+  },
+  {
+    "id": 4,
+    "title": "Ferdinand",
+    "year": "2017",
+    "rating": "6.7",
+    "image": "img_ferdinand",
+    "yearCountry": "2017 • USA | Spain",
+    "subtitle": "«Don't judge a bull by its cover.»",
+    "details": "01:48 • Animation | Comedy | Family",
+    "description": "After being mistaken for a dangerous beast, a gentle giant bull with a big heart is captured and torn from his home, so he rallies a team of misfits to return to his family."
+  },
+  {
+    "id": 5,
+    "title": "Storks",
+    "year": "2016",
+    "rating": "6.8",
+    "image": "img_storks",
+    "yearCountry": "2016 • USA",
+    "subtitle": "«Special delivery.»",
+    "details": "01:27 • Animation | Adventure | Comedy",
+    "description": "Storks have moved on from delivering babies to delivering packages for a global internet retail giant—until the top delivery stork accidentally activates the Baby Making Machine and must deliver a surprise baby girl."
+  },
+    {
+      "id": 6,
+      "title": "Ratatouille",
+      "year": "2007",
+      "rating": "8.1",
+      "image": "img_ratatouille",
+      "yearCountry": "2007 • USA",
+      "subtitle": "«Anyone can cook.»",
+      "details": "01:51 • Animation | Comedy | Family",
+      "description": "Remy, a rat with a remarkable sense of taste and big culinary dreams, teams up with a clumsy young kitchen worker in Paris to create extraordinary dishes while keeping his secret hidden."
+    }
+
+]
