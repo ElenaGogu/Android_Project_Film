@@ -10,17 +10,16 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.film_description.databinding.FragmentHomeBinding
 
-class HomeFragment : Fragment() {
+class HomeFragment : MovieListFragment() {
 
     private var _binding: FragmentHomeBinding? = null
     private val binding get() = _binding!!
 
-    private lateinit var adapter: MovieAdapter
+    override val itemWidthDp = 130
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -34,23 +33,9 @@ class HomeFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        adapter = MovieAdapter(
-            itemWidthDp = 130,
-            onClick = { movie ->
-                findNavController().navigate(
-                    HomeFragmentDirections.actionHomeToDetail(movie.id)
-                )
-            },
-            onBookmarkClick = { movie ->
-                MovieRepository.toggleSaved(requireContext(), movie)
-                showMovies()
-            }
-        )
-
         binding.recyclerViewMovies.layoutManager =
             LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
         binding.recyclerViewMovies.adapter = adapter
-
 
         binding.btnMore.setOnClickListener {
             findNavController().navigateToTab(R.id.moreMoviesFragment)
@@ -59,16 +44,21 @@ class HomeFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-        showMovies()
         binding.scrollView.post { _binding?.scrollView?.scrollTo(0, 0) }
-    }
-
-    private fun showMovies() {
-        adapter.submitList(MovieRepository.getAll(requireContext()).take(8))
     }
 
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
+    }
+
+    override fun showMovies() {
+        adapter.submitList(MovieRepository.getAll(requireContext()).take(8))
+    }
+
+    override fun navigateToDetail(movie: Movie) {
+        findNavController().navigate(
+            HomeFragmentDirections.actionHomeToDetail(movie.id)
+        )
     }
 }
