@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "896130700469",
+    "project_id": "chillflix-b1e4a",
+    "storage_bucket": "chillflix-b1e4a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:896130700469:android:1753af3c28ed7fd1595afc",
+        "android_client_info": {
+          "package_name": "com.example.film_description"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAEq8ixntT1Nb0uxE2TgWkU0fPGZHh8VVQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

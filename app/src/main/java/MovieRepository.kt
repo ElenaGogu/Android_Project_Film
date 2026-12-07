@@ -1,3 +1,9 @@
+/**
+ * Модель фильма и репозиторий данных.
+ * Фильмы читаются из assets/movies.json,
+ * отметки о сохранении хранятся в SharedPreferences.
+ */
+
 package com.example.film_description
 
 import android.content.Context

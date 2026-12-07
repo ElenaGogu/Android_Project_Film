@@ -26,17 +26,17 @@
         </activity>
 
         <activity
-            android:name=".MovieDetailsActivity"
+            android:name=".MovieDetailsFragment"
             android:exported="false"
             android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
 
         <activity
-            android:name=".MoreMoviesActivity"
+            android:name=".MoreMoviesFragment"
             android:exported="false"
             android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
 
         <activity
-            android:name=".WatchlistActivity"
+            android:name=".WatchlistFragment"
             android:exported="false"
             android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
 

@@ -1,13 +1,25 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+//frag
+    id("androidx.navigation.safeargs.kotlin")
+}
 
+if (file("google-services.json").exists()) {
+    //firbose
+    apply(plugin = "com.google.gms.google-services")
 }
 
 android {
     namespace = "com.example.film_description"
     compileSdk {
         version = release(37)
+    }
+    //cours
+    flavorDimensions += "content"
+    productFlavors {
+        create("basic") { dimension = "content" }
+        create("firebase") { dimension = "content" }
     }
 
     defaultConfig {
@@ -39,8 +51,10 @@ android {
 }
 
 dependencies {
-    implementation("androidx.navigation:navigation-fragment-ktx:2.7.7")
-    implementation("androidx.navigation:navigation-ui-ktx:2.7.7")
+    implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
+    implementation("com.google.firebase:firebase-messaging")
+    implementation("androidx.navigation:navigation-fragment-ktx:2.9.6")
+    implementation("androidx.navigation:navigation-ui-ktx:2.9.6")
     implementation("androidx.cardview:cardview:1.0.0")
     implementation("androidx.recyclerview:recyclerview:1.3.2")
     implementation("androidx.appcompat:appcompat:1.7.0")

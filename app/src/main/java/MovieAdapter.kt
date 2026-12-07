@@ -1,3 +1,9 @@
+/**
+ * Адаптер RecyclerView для карточек фильмов.
+ * Используется на главном экране, в каталоге и в Watchlist.
+ * DiffUtil обновляет только изменившиеся элементы.
+ */
+
 package com.example.film_description
 
 import android.content.res.ColorStateList
@@ -6,13 +12,14 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.example.film_description.databinding.ActivityItemMovieBinding
+
+import com.example.film_description.databinding.ItemMovieBinding
 
 class MovieAdapter(
     private val itemWidthDp: Int? = null,
     private val onClick: (Movie) -> Unit,
 
-    private val landscapeCards: Float = 4.5f,
+    private val landscapeCards: Float = 5.2f,
     private val onBookmarkClick: (Movie) -> Unit
 ) : ListAdapter<Movie, MovieAdapter.MovieViewHolder>(MovieDiffCallback) {
 
@@ -25,7 +32,7 @@ class MovieAdapter(
     }
 
     class MovieViewHolder(
-        private val binding: ActivityItemMovieBinding,
+        private val binding: ItemMovieBinding,
         onItemClick: (Int) -> Unit,
         onBookmark: (Int) -> Unit
     ) : RecyclerView.ViewHolder(binding.root) {
@@ -53,7 +60,7 @@ class MovieAdapter(
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MovieViewHolder {
-        val binding = ActivityItemMovieBinding.inflate(
+        val binding = ItemMovieBinding.inflate(
             LayoutInflater.from(parent.context), parent, false
         )
 
