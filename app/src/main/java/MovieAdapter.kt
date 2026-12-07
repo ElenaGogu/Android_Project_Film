@@ -15,10 +15,12 @@ import androidx.recyclerview.widget.RecyclerView
 
 import com.example.film_description.databinding.ItemMovieBinding
 
+private const val COLOR_SAVED = 0xFFE6B800.toInt()
+private const val COLOR_NOT_SAVED = 0xFFE6B800.toInt()
+
 class MovieAdapter(
     private val itemWidthDp: Int? = null,
     private val onClick: (Movie) -> Unit,
-
     private val landscapeCards: Float = 5.2f,
     private val onBookmarkClick: (Movie) -> Unit
 ) : ListAdapter<Movie, MovieAdapter.MovieViewHolder>(MovieDiffCallback) {
@@ -31,20 +33,22 @@ class MovieAdapter(
             oldItem == newItem
     }
 
-    class MovieViewHolder(
+    inner class MovieViewHolder(
         private val binding: ItemMovieBinding,
-        onItemClick: (Int) -> Unit,
-        onBookmark: (Int) -> Unit
     ) : RecyclerView.ViewHolder(binding.root) {
 
         init {
             binding.root.setOnClickListener {
                 val position = bindingAdapterPosition
-                if (position != RecyclerView.NO_POSITION) onItemClick(position)
+                if (position != RecyclerView.NO_POSITION) {
+                    onClick(getItem(position))
+                }
             }
             binding.btnBookmark.setOnClickListener {
                 val position = bindingAdapterPosition
-                if (position != RecyclerView.NO_POSITION) onBookmark(position)
+                if (position != RecyclerView.NO_POSITION) {
+                    onBookmarkClick(getItem(position))
+                }
             }
         }
 
@@ -54,7 +58,7 @@ class MovieAdapter(
             textYear.text = movie.year
             textRating.text = movie.rating
             btnBookmark.imageTintList = ColorStateList.valueOf(
-                if (movie.saved) 0xFFE6B800.toInt() else 0xFFFFFFFF.toInt()
+                if (movie.saved) COLOR_SAVED else COLOR_NOT_SAVED
             )
         }
     }
@@ -83,11 +87,7 @@ class MovieAdapter(
             binding.root.setPadding(pad, pad, pad, pad)
         }
 
-        return MovieViewHolder(
-            binding,
-            onItemClick = { position -> onClick(getItem(position)) },
-            onBookmark = { position -> onBookmarkClick(getItem(position)) }
-        )
+        return MovieViewHolder(binding)
     }
 
     override fun onBindViewHolder(holder: MovieViewHolder, position: Int) =

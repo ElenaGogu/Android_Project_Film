@@ -8,6 +8,7 @@ package com.example.film_description
 
 import android.content.Context
 import org.json.JSONArray
+import androidx.core.content.edit
 
 data class Movie(
     val id: Int,
@@ -26,8 +27,10 @@ object MovieRepository {
 
     private const val PREFS_NAME = "film_prefs"
 
+    private val Context.firmsPrefs
+        get() = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+
     fun getAll(context: Context): List<Movie> {
-        val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         val json = context.assets.open("movies.json").bufferedReader().use { it.readText() }
         val array = JSONArray(json)
 
@@ -47,21 +50,23 @@ object MovieRepository {
                 subtitle = obj.getString("subtitle"),
                 details = obj.getString("details"),
                 description = obj.getString("description"),
-                saved = prefs.getBoolean("film_$id", false)
+                saved = context.firmsPrefs.getBoolean("film_$id", false)
             )
         }
     }
 
-    fun getById(context: Context, id: Int): Movie? =
-        getAll(context).firstOrNull { it.id == id }
+    fun getById(context: Context, id: Int): Movie? {
+        return getAll(context).find { it.id == id }
+    }
 
-    fun isSaved(context: Context, id: Int): Boolean =
-        context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-            .getBoolean("film_$id", false)
+    fun isSaved(context: Context, id: Int): Boolean {
+        return context.firmsPrefs.getBoolean("film_$id", false)
+    }
 
     fun toggleSaved(context: Context, movie: Movie) {
-        val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         val newValue = !isSaved(context, movie.id)
-        prefs.edit().putBoolean("film_${movie.id}", newValue).apply()
+        context.firmsPrefs.edit {
+            putBoolean("film_${movie.id}", newValue)
+        }
     }
 }

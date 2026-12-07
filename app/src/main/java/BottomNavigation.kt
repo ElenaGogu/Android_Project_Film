@@ -32,17 +32,17 @@ fun NavController.navigateToTab(destinationId: Int) {
 fun AppCompatActivity.setupBottomNavigation(
     navbar: NavbarBottomBinding,
     navController: NavController
-) {
-    navbar.navBack.setOnClickListener {
+) = with(navbar) {
+    navBack.setOnClickListener {
         if (!navController.popBackStack()) finish()
     }
-    navbar.navHome.setOnClickListener {
+    navHome.setOnClickListener {
         navController.popBackStack(R.id.homeFragment, false)
     }
-    navbar.navWatchlist.setOnClickListener {
+    navWatchlist.setOnClickListener {
         navController.navigateToTab(R.id.watchlistFragment)
     }
-    navbar.navCatalog.setOnClickListener {
+    navCatalog.setOnClickListener {
         navController.navigateToTab(R.id.moreMoviesFragment)
     }
 
@@ -53,12 +53,12 @@ fun AppCompatActivity.setupBottomNavigation(
         val isCatalog = isOpen(R.id.moreMoviesFragment)
         val isHome = !isWatchlist && !isCatalog
 
-        navbar.iconNavHome.tint(isHome)
-        navbar.labelNavHome.tint(isHome)
-        navbar.iconNavWatchlist.tint(isWatchlist)
-        navbar.labelNavWatchlist.tint(isWatchlist)
-        navbar.iconNavCatalog.tint(isCatalog)
-        navbar.labelNavCatalog.tint(isCatalog)
+        iconNavHome.tint(isHome)
+        labelNavHome.tint(isHome)
+        iconNavWatchlist.tint(isWatchlist)
+        labelNavWatchlist.tint(isWatchlist)
+        iconNavCatalog.tint(isCatalog)
+        labelNavCatalog.tint(isCatalog)
     }
 }
 

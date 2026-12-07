@@ -49,16 +49,15 @@ class MovieDetailsFragment : Fragment() {
         }
     }
 
-    private fun showMovie() {
+    private fun showMovie() = with(binding) {
         val movie = MovieRepository.getById(requireContext(), movieId) ?: return
-
-        binding.textTitle.text = movie.title
-        binding.textYearCountry.text = movie.yearCountry
-        binding.textSubtitle.text = movie.subtitle
-        binding.textDetails.text = movie.details
-        binding.textRating.text = movie.rating
-        binding.imageMovie.setImageResource(movie.imageRes)
-        binding.textDescription.text = movie.description
+        textTitle.text = movie.title
+        textYearCountry.text = movie.yearCountry
+        textSubtitle.text = movie.subtitle
+        textDetails.text = movie.details
+        textRating.text = movie.rating
+        imageMovie.setImageResource(movie.imageRes)
+        textDescription.text = movie.description
         showBookmark()
     }
 
